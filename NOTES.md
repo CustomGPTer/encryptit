@@ -1,6 +1,5 @@
-EncryptIt 1.0.4, the first release on TorusApps.com.
+EncryptIt 1.0.5
 
-- About now has Website, Privacy policy and Email, alongside More apps and Check for updates.
-- A smoother start on Android 12 and later, with no blank flash.
+- The opening screen's "EncryptIt" and "Privacy by design" text is now centred under the lock.
 
 Details and downloads: https://torusapps.com/encryptit/
