@@ -12,6 +12,18 @@
 
 EncryptIt locks files and folders with strong password encryption on your phone, in 7z and age formats, and opens encrypted archives, with a password generator and private storage. No internet permission.
 
+### Encrypt
+
+- **7z with AES-256:** Opens with 7-Zip and other archivers.
+- **age format:** Modern password encryption.
+- **Folders:** Keep subfolders and their structure.
+
+### Decrypt and check
+
+- **Open archives:** Decrypt into private storage.
+- **Verify:** Check an archive is intact.
+- **Password generator:** With a strength estimate.
+
 ## Download the EncryptIt APK
 
 - **Official download:** [torusapps.com/encryptit](https://torusapps.com/encryptit/), with the app's screens, release notes and privacy X-ray.
