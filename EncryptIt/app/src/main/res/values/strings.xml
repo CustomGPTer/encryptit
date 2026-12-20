@@ -1,0 +1,10 @@
+<resources>
+    <string name="format_age">age · recommended</string>
+    <string name="format_seven">7-Zip · AES-256</string>
+    <string name="compress_before">Compress before encryption</string>
+    <string name="no_compression">Encrypt without compression</string>
+    <string name="keep_originals">Keep originals</string>
+    <string name="guide_remove">Guide me to remove originals afterwards</string>
+    <string name="random_words">10 independently random words</string>
+    <string name="password_length">Character count: %1$d</string>
+</resources>
