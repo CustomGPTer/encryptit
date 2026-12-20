@@ -1,5 +1,8 @@
-EncryptIt 1.0.5
+EncryptIt 1.0.6
 
-- The opening screen's "EncryptIt" and "Privacy by design" text is now centred under the lock.
+New
+- EncryptIt is now open source under the GNU GPL version 3. Anyone can read the code, check what it does and build it themselves: github.com/CustomGPTer/encryptit
+- Settings > About has an "Open source (GPL-3.0)" row that opens the source code and licence.
+- Each release is now checked automatically against the published source, file for file.
 
-Details and downloads: https://torusapps.com/encryptit/
+Nothing else has changed. Install over your current EncryptIt to keep everything.
