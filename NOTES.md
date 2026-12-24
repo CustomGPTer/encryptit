@@ -5,7 +5,7 @@ Please update. This version fixes problems that could leave files out of an arch
 Fixed: your files
 - An archive could be saved with files missing if the phone cleared the app's temporary space during a job. Every job now checks that everything is there, and stops and names the file if it isn't.
 - Leaving the app after sharing files to it stopped the job.
-- Exporting over a larger file of the same name could leave a damaged archive.
+- Exporting over a larger file of the same name deleted that file and saved nothing.
 - If the app was closed part way through saving, a broken file looked finished. Unfinished files now end in .part, and the app tells you next time you open it.
 - If saving to your chosen folder failed, the private copy was lost too.
 - With separate archives, one bad file stopped the rest.
