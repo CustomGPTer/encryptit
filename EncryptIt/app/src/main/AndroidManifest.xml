@@ -4,12 +4,16 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <application android:allowBackup="false" android:fullBackupContent="false" android:dataExtractionRules="@xml/no_data_transfer" android:label="EncryptIt" android:icon="@mipmap/ic_launcher" android:theme="@style/AppTheme" android:largeHeap="true" android:supportsRtl="true">
-        <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="adjustResize">
+        <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|fontScale|uiMode|locale|layoutDirection|keyboard|keyboardHidden|navigation|touchscreen" android:windowSoftInputMode="adjustResize">
             <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
             <intent-filter><action android:name="android.intent.action.SEND"/><category android:name="android.intent.category.DEFAULT"/><data android:mimeType="*/*"/></intent-filter>
             <intent-filter><action android:name="android.intent.action.SEND_MULTIPLE"/><category android:name="android.intent.category.DEFAULT"/><data android:mimeType="*/*"/></intent-filter>
             <intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><data android:mimeType="application/x-7z-compressed"/></intent-filter>
             <intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><data android:mimeType="application/age"/></intent-filter>
+            <!-- Android has no type for .age, so file managers describe those files as unknown. The header is checked before a password is asked for. -->
+            <intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><data android:scheme="content" android:mimeType="application/octet-stream"/></intent-filter>
+            <!-- Lets the Torus Apps app see that this app is installed. -->
+            <intent-filter><action android:name="uk.jj.torusapps.TORUS_APP"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
         </activity>
         <service android:name=".EncryptionService" android:exported="false" android:foregroundServiceType="dataSync"/>
         <provider android:name=".VaultProvider" android:authorities="uk.jj.encryptit.vault" android:exported="false" android:grantUriPermissions="true"/>

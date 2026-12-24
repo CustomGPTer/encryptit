@@ -14,11 +14,15 @@ bc="$root/app/libs/bcprov-jdk18on-1.87.jar"
 source="$root/app/src/main"
 work="$(mktemp -d)"
 trap 'rm -rf -- "$work"' EXIT
+gradle_file="$root/app/build.gradle.kts"
+version_code="$(sed -nE 's/.*versionCode = ([0-9]+).*/\1/p' "$gradle_file")"
+version_name="$(sed -nE 's/.*versionName = "([^"]+)".*/\1/p' "$gradle_file")"
+: "${version_code:?No versionCode in app/build.gradle.kts}" "${version_name:?No versionName in app/build.gradle.kts}"
 mkdir -p "$work/generated" "$work/classes" "$work/dex" "$work/pack/lib" "$root/app/build/outputs/apk/release"
 # The normal Gradle plugin supplies the manifest package and native packaging flags.
 sed 's/<manifest /<manifest package="uk.jj.encryptit" /; s/<application /<application android:extractNativeLibs="true" /' "$source/AndroidManifest.xml" > "$work/AndroidManifest.xml"
 "$sdk/aapt2" compile --dir "$source/res" -o "$work/resources.zip"
-"$sdk/aapt2" link -o "$work/resources.apk" --manifest "$work/AndroidManifest.xml" -I "$android" --java "$work/generated" --min-sdk-version 29 --target-sdk-version 35 --version-code 4 --version-name 1.0.3 -A "$source/assets" --auto-add-overlay -R "$work/resources.zip"
+"$sdk/aapt2" link -o "$work/resources.apk" --manifest "$work/AndroidManifest.xml" -I "$android" --java "$work/generated" --min-sdk-version 29 --target-sdk-version 35 --version-code "$version_code" --version-name "$version_name" -A "$source/assets" --auto-add-overlay -R "$work/resources.zip"
 mapfile -t generated < <(find "$work/generated" -name '*.java' -type f)
 "$JAVA_HOME/bin/javac" -source 8 -target 8 -classpath "$android" -d "$work/classes" "${generated[@]}"
 mapfile -t sources < <(find "$source/java" -name '*.kt' -type f)

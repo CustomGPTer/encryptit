@@ -14,7 +14,7 @@ EncryptIt is free and open source under the [GNU GPL version 3](LICENSE), with t
 
 - **Source code:** the [`EncryptIt/`](EncryptIt/) folder.
 - **How it is secured:** [SECURITY.md](SECURITY.md) explains what it protects against and how.
-- **Every release is checked:** the [Verify release](../../actions/workflows/verify.yml) workflow builds EncryptIt from this code and confirms the published APK matches it file for file (apart from its signature).
+- **Every release can be checked:** the [Verify release](../../actions/workflows/verify.yml) workflow builds EncryptIt from this code and confirms the published APK matches it file for file (apart from its signature).
 - **Forks are welcome,** but they must keep the credit "Based on EncryptIt by Jonathan Jackson – torusapps.com" in their About screen, use their own name and icon, and stay under GPL-3.0.
 - **Questions and ideas:** [Torus Apps community](https://github.com/CustomGPTer/torus-community/discussions).
 
@@ -40,10 +40,12 @@ EncryptIt locks files and folders with strong password encryption on your phone,
 - **7z with AES-256:** Opens with 7-Zip and other archivers.
 - **age format:** Modern password encryption.
 - **Folders:** Keep subfolders and their structure.
+- **Two copies:** Keep one inside EncryptIt, save one to a folder you choose, or both.
+- **Originals:** Never deleted. An optional guide helps you test the copy before you remove them yourself.
 
 ### Decrypt and check
 
-- **Open archives:** Decrypt into private storage.
+- **Open archives:** Decrypt into a folder you choose.
 - **Verify:** Check an archive is intact.
 - **Password generator:** With a strength estimate.
 

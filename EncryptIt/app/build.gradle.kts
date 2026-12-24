@@ -10,7 +10,7 @@ android {
     namespace = "uk.jj.encryptit"
     compileSdk = 35
     buildToolsVersion = "37.0.0"
-    defaultConfig { applicationId = "uk.jj.encryptit"; minSdk = 29; targetSdk = 35; versionCode = 7; versionName = "1.0.6" }
+    defaultConfig { applicationId = "uk.jj.encryptit"; minSdk = 29; targetSdk = 35; versionCode = 8; versionName = "1.0.7" }
     signingConfigs { create("release") { storeFile = rootProject.file("encryptit-release.jks"); storePassword = signing.getProperty("storePassword"); keyAlias = signing.getProperty("keyAlias"); keyPassword = signing.getProperty("keyPassword") } }
     buildTypes { release { if (hasSigning) signingConfig = signingConfigs.getByName("release"); isMinifyEnabled = false } }
     packaging { jniLibs { useLegacyPackaging = true; keepDebugSymbols += "**/lib7zz.so" }; resources { excludes += setOf("META-INF/versions/**", "META-INF/*.SF", "META-INF/*.DSA", "META-INF/*.RSA", "META-INF/DEPENDENCIES") } }
